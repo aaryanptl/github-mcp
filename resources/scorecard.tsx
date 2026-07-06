@@ -25,6 +25,17 @@ export const widgetMetadata: WidgetMetadata = {
   description: "Repo health scorecard: stars, forks, issues, release, contributors, 0–100 health score",
   props: propsSchema,
   exposeAsTool: false,
+  metadata: {
+    autoResize: true,
+    // Allow GitHub avatar images through the widget iframe's CSP (img-src).
+    csp: {
+      resourceDomains: [
+        "https://avatars.githubusercontent.com",
+        "https://*.githubusercontent.com",
+        "https://secure.gravatar.com",
+      ],
+    },
+  },
 };
 
 type Props = z.infer<typeof propsSchema>;
